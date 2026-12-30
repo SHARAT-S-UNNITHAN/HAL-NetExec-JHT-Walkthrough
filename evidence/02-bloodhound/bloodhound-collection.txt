@@ -1,0 +1,10 @@
+$ nxc ldap 10.1.91.233 -u "johnh" -p "plzsubscribe" --bloodhound --collection All --dns-server 10.1.91.233
+LDAP                     10.1.91.233     389    DC01             [*] Windows 10 / Server 2019 Build 17763 (name:DC01) (domain:netexec.lab) (signing:None) (channel binding:No TLS cert) 
+LDAP                     10.1.91.233     389    DC01             [+] netexec.lab\johnh:plzsubscribe 
+LDAP                     10.1.91.233     389    DC01             Resolved collection methods: acl, adcs, container, dcom, group, localadmin, loggedon, objectprops, psremote, rdp, session, trusts
+LDAP                     10.1.91.233     389    DC01             Excluded collection methods: 
+LDAP                     10.1.91.233     389    DC01             Bloodhound data collection completed in 1M 2S
+LDAP                     10.1.91.233     389    DC01             Collecting ADCS data (CertiHound)...
+LDAP                     10.1.91.233     389    DC01             Found 33 certificate templates
+LDAP                     10.1.91.233     389    DC01             Found 1 Enterprise CAs
+LDAP                     10.1.91.233     389    DC01             Compressing output into /home/shrdx/.nxc/logs/DC01_10.1.91.233_2026-12-30_112716_bloodhound.zip

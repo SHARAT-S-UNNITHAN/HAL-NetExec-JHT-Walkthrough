@@ -1,0 +1,3 @@
+$ hashcat -m 2100 --potfile-disable --quiet johna-dcc2.hash /usr/share/seclists/Passwords/Common-Credentials/10k-most-common.txt
+
+--- rockyou first 200000 lines ---

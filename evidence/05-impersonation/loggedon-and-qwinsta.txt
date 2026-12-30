@@ -1,0 +1,19 @@
+$ nxc smb 10.1.131.22 -u "benjaminm" -p "w5gzI6&xx%aBqZC^GZ" --loggedon-users
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\benjaminm:w5gzI6&xx%aBqZC^GZ (Pwn3d!)
+SMB                      10.1.131.22     445    FS01             NETEXEC\FS01$                     logon_server: 
+
+$ nxc smb 10.1.131.22 -u "benjaminm" -p "w5gzI6&xx%aBqZC^GZ" --qwinsta
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\benjaminm:w5gzI6&xx%aBqZC^GZ (Pwn3d!)
+SMB                      10.1.131.22     445    FS01             [+] Enumerated qwinsta sessions
+SMB                      10.1.131.22     445    FS01             SESSIONNAME  USERNAME  ID  IPv4 Address     STATE         Desktop   ConnectTime          DisconnectTime       
+SMB                      10.1.131.22     445    FS01             ============ ========= === ================ ============= ========= ==================== ==================== 
+SMB                      10.1.131.22     445    FS01             Services               0                    Disconnected  Unlocked  None                 None                 
+SMB                      10.1.131.22     445    FS01             Console                1                    Connected     Unlocked  2026/12/30 04:41:06  None                 
+
+$ nxc smb 10.1.131.22 -u "benjaminm" -p "w5gzI6&xx%aBqZC^GZ" -X "query user"
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\benjaminm:w5gzI6&xx%aBqZC^GZ (Pwn3d!)
+SMB                      10.1.131.22     445    FS01             [+] Executed command via wmiexec
+SMB                      10.1.131.22     445    FS01             No User exists for *

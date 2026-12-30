@@ -1,0 +1,45 @@
+HAL - NetExec (JHT) - Answer Key
+Lab date: 2026-12-30
+Domain: netexec.lab
+
+QUESTION -> ANSWER
+==================
+
+1. Which user is Kerberoastable?
+   ANSWER: sqlsvc
+   SOURCE: BloodHound export users.json: SQLSVC@NETEXEC.LAB has SPN MSSQLSvc/fs01.netexec.lab:1433; nxc --kerberoasting returned one record for sqlsvc.
+
+2. What is the cracked plaintext password?
+   ANSWER: letme1n
+   SOURCE: hashcat -m 13100 against the sqlsvc TGS-REP hash; evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt.
+
+3. What is the non-default interesting database?
+   ANSWER: users
+   SOURCE: enum_db output in evidence/03-kerberoasting-and-mssql/mssql.txt.
+
+4. What is the table inside that database?
+   ANSWER: credentials
+   SOURCE: SELECT name FROM sys.tables in the users database; evidence/03-kerberoasting-and-mssql/mssql.txt.
+
+5. What is the newly compromised user?
+   ANSWER: benjaminm
+   SOURCE: SELECT * FROM credentials returned benjaminm / w5gzI6&xx%aBqZC^GZ; evidence/03-kerberoasting-and-mssql/mssql.txt.
+
+6. What domain group does the newly compromised user belong to?
+   ANSWER: FSAdmins
+   SOURCE: LDAP memberOf query and BloodHound groups.json; evidence/04-fs01/ldap-memberships.txt.
+
+7. What is the username of the logged in user from the domain controller?
+   ANSWER: johna
+   SOURCE: FS01 LSA secrets contain johna's cached domain credential ($DCC2$10240#johna#8df9f42b0ce2eacd685096b7d220c712); LDAP and BloodHound put johna in Domain Admins; SMB description is "John Admin".
+   CAVEAT: nxc smb 10.1.131.22 --loggedon-users returned only NETEXEC\FS01$ at capture time, so no active session was available for --impersonate. The DCC2 hash did not crack in the quick 10k/200k wordlist test.
+
+STATUS
+======
+Lessons 1-20: complete.
+Lesson 21 (Impersonating an Admin): answer johna; no active admin token available for impersonation.
+Lessons 22-26: not executed because no active administrator session appeared on FS01 during capture.
+
+PUBLIC-REPOSITORY NOTE
+======================
+All credentials, hashes, and BloodHound data are from an isolated JHT training lab and are published only for walkthrough documentation. Do not reuse them outside the lab.

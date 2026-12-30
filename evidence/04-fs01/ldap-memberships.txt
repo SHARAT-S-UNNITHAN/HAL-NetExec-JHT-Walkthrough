@@ -1,0 +1,11 @@
+$ nxc ldap 10.1.91.233 -u "benjaminm" -p "w5gzI6&xx%aBqZC^GZ" --query "(sAMAccountName=benjaminm)" "memberOf"
+LDAP                     10.1.91.233     389    DC01             [*] Windows 10 / Server 2019 Build 17763 (name:DC01) (domain:netexec.lab) (signing:None) (channel binding:No TLS cert) 
+LDAP                     10.1.91.233     389    DC01             [+] netexec.lab\benjaminm:w5gzI6&xx%aBqZC^GZ 
+LDAP                     10.1.91.233     389    DC01             [+] Response for object: CN=Benjamin Miller,CN=Users,DC=netexec,DC=lab
+LDAP                     10.1.91.233     389    DC01             memberOf             CN=FSAdmins,CN=Users,DC=netexec,DC=lab
+
+$ nxc ldap 10.1.91.233 -u "benjaminm" -p "w5gzI6&xx%aBqZC^GZ" --query "(sAMAccountName=johna)" "memberOf"
+LDAP                     10.1.91.233     389    DC01             [*] Windows 10 / Server 2019 Build 17763 (name:DC01) (domain:netexec.lab) (signing:None) (channel binding:No TLS cert) 
+LDAP                     10.1.91.233     389    DC01             [+] netexec.lab\benjaminm:w5gzI6&xx%aBqZC^GZ 
+LDAP                     10.1.91.233     389    DC01             [+] Response for object: CN=John Admin,CN=Users,DC=netexec,DC=lab
+LDAP                     10.1.91.233     389    DC01             memberOf             CN=Domain Admins,CN=Users,DC=netexec,DC=lab

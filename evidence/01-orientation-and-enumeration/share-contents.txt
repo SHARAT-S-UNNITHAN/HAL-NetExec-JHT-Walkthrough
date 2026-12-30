@@ -1,0 +1,16 @@
+$ nxc smb 10.1.131.22 -u "johnh" -p "plzsubscribe" --share Everyone --dir
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\johnh:plzsubscribe 
+SMB                      10.1.131.22     445    FS01             Perms    File Size      Date                          File Path                                    
+SMB                      10.1.131.22     445    FS01             -----    ---------      ----                          ---------                                    
+SMB                      10.1.131.22     445    FS01             dr--     0              Sat Mar  9 01:01:22 2024      .                                            
+SMB                      10.1.131.22     445    FS01             dr--     0              Sat Mar  9 01:01:22 2024      ..                                           
+
+$ nxc smb 10.1.131.22 -u "johnh" -p "plzsubscribe" --share Secret --dir
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\johnh:plzsubscribe 
+SMB                      10.1.131.22     445    FS01             Perms    File Size      Date                          File Path                                    
+SMB                      10.1.131.22     445    FS01             -----    ---------      ----                          ---------                                    
+SMB                      10.1.131.22     445    FS01             dr--     0              Sun Mar 10 01:35:47 2024      .                                            
+SMB                      10.1.131.22     445    FS01             dr--     0              Sun Mar 10 01:35:47 2024      ..                                           
+SMB                      10.1.131.22     445    FS01             fr--     39             Sun Mar 10 01:54:19 2024      note.txt                                     

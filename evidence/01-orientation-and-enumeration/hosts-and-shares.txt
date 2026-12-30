@@ -1,0 +1,15 @@
+$ nxc smb 10.1.91.233 10.1.131.22 10.1.175.26
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.91.233     445    DC01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:DC01) (domain:netexec.lab) (signing:True) (SMBv1:False) (Null Auth:True) (DC:True)
+SMB                      10.1.175.26     445    SQL01            [*] Windows Server 2016 Datacenter 14393 (name:SQL01) (domain:netexec.lab) (signing:False) (SMBv1:True)
+Running nxc against 3 targets ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+
+$ nxc smb 10.1.91.233 -u "" -p "" --shares
+SMB                      10.1.91.233     445    DC01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:DC01) (domain:netexec.lab) (signing:True) (SMBv1:False) (Null Auth:True) (DC:True)
+SMB                      10.1.91.233     445    DC01             [+] netexec.lab\: 
+SMB                      10.1.91.233     445    DC01             [-] Error enumerating shares: STATUS_ACCESS_DENIED
+
+$ nxc smb 10.1.131.22 -u "" -p "" --shares
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\: 
+SMB                      10.1.131.22     445    FS01             [-] Error enumerating shares: STATUS_ACCESS_DENIED

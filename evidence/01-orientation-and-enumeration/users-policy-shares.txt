@@ -1,0 +1,69 @@
+$ nxc smb 10.1.91.233 -u "" -p "" --users
+SMB                      10.1.91.233     445    DC01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:DC01) (domain:netexec.lab) (signing:True) (SMBv1:False) (Null Auth:True) (DC:True)
+SMB                      10.1.91.233     445    DC01             [+] netexec.lab\: 
+SMB                      10.1.91.233     445    DC01             -Username-                    -Last PW Set-       -BadPW- -Description-                                               
+SMB                      10.1.91.233     445    DC01             Administrator                 2024-03-12 14:21:13 0       Built-in account for administering the computer/domain 
+SMB                      10.1.91.233     445    DC01             Guest                         <never>             0       Built-in account for guest access to the computer/domain 
+SMB                      10.1.91.233     445    DC01             krbtgt                        2024-03-07 23:29:10 0       Key Distribution Center Service Account 
+SMB                      10.1.91.233     445    DC01             johna                         2024-03-08 00:23:36 0       John Admin 
+SMB                      10.1.91.233     445    DC01             johnh                         2024-03-09 01:52:35 0       John Hammond (Password : plzsubscribe) 
+SMB                      10.1.91.233     445    DC01             elijahk                       2024-03-09 01:52:35 0       Elijah King 
+SMB                      10.1.91.233     445    DC01             sophiaw                       2024-03-09 01:52:35 0       Sophia Williams 
+SMB                      10.1.91.233     445    DC01             elizabetha                    2024-03-09 01:52:35 0       Elizabeth Anderson 
+SMB                      10.1.91.233     445    DC01             isabellam                     2024-03-09 01:52:35 0       Isabella Martin 
+SMB                      10.1.91.233     445    DC01             henrys                        2024-03-09 01:52:35 0       Henry Smith 
+SMB                      10.1.91.233     445    DC01             williamb                      2024-03-09 01:52:35 0       William Brown 
+SMB                      10.1.91.233     445    DC01             lucast                        2024-03-09 01:52:35 0       Lucas Taylor 
+SMB                      10.1.91.233     445    DC01             liamj                         2024-03-09 01:52:36 0       Liam Johnson 
+SMB                      10.1.91.233     445    DC01             noahh                         2024-03-09 01:52:36 0       Noah Hill 
+SMB                      10.1.91.233     445    DC01             theodorea                     2024-03-09 01:52:36 0       Theodore Allen 
+SMB                      10.1.91.233     445    DC01             miad                          2024-03-09 01:52:36 0       Mia Davis 
+SMB                      10.1.91.233     445    DC01             emmaw                         2024-03-09 01:52:36 0       Emma Wilson 
+SMB                      10.1.91.233     445    DC01             thomasm                       2024-03-09 01:52:36 0       Thomas Moore 
+SMB                      10.1.91.233     445    DC01             evelynl                       2024-03-09 01:52:36 0       Evelyn Lewis 
+SMB                      10.1.91.233     445    DC01             avah                          2024-03-09 01:52:36 0       Ava Harris 
+SMB                      10.1.91.233     445    DC01             charlotteb                    2024-03-09 01:52:36 0       Charlotte Baker 
+SMB                      10.1.91.233     445    DC01             benjaminm                     2024-03-09 01:52:36 0       Benjamin Miller 
+SMB                      10.1.91.233     445    DC01             jamesj                        2024-03-09 01:52:36 0       James Jackson 
+SMB                      10.1.91.233     445    DC01             ameliar                       2024-03-09 01:52:36 0       Amelia Robinson 
+SMB                      10.1.91.233     445    DC01             oliviaj                       2024-03-09 01:52:36 0       Olivia Jones 
+SMB                      10.1.91.233     445    DC01             sqlsvc                        2024-03-09 05:14:05 0        
+SMB                      10.1.91.233     445    DC01             [*] Enumerated 26 local users: NETEXEC
+
+$ nxc smb 10.1.91.233 -u "" -p "" --pass-pol
+SMB                      10.1.91.233     445    DC01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:DC01) (domain:netexec.lab) (signing:True) (SMBv1:False) (Null Auth:True) (DC:True)
+SMB                      10.1.91.233     445    DC01             [+] netexec.lab\: 
+SMB                      10.1.91.233     445    DC01             [+] Dumping password info for domain: NETEXEC
+SMB                      10.1.91.233     445    DC01             Minimum password length: None
+SMB                      10.1.91.233     445    DC01             Password history length: None
+SMB                      10.1.91.233     445    DC01             Maximum password age: Not Set
+SMB                      10.1.91.233     445    DC01             
+SMB                      10.1.91.233     445    DC01             Password Complexity Flags: 000000
+SMB                      10.1.91.233     445    DC01                Domain Refuse Password Change: 0
+SMB                      10.1.91.233     445    DC01                Domain Password Store Cleartext: 0
+SMB                      10.1.91.233     445    DC01                Domain Password Lockout Admins: 0
+SMB                      10.1.91.233     445    DC01                Domain Password No Clear Change: 0
+SMB                      10.1.91.233     445    DC01                Domain Password No Anon Change: 0
+SMB                      10.1.91.233     445    DC01                Domain Password Complex: 0
+SMB                      10.1.91.233     445    DC01             
+SMB                      10.1.91.233     445    DC01             Minimum password age: None
+SMB                      10.1.91.233     445    DC01             Reset Account Lockout Counter: 10 minutes 
+SMB                      10.1.91.233     445    DC01             Locked Account Duration: 10 minutes 
+SMB                      10.1.91.233     445    DC01             Account Lockout Threshold: None
+SMB                      10.1.91.233     445    DC01             Forced Log off Time: Not Set
+
+$ nxc smb 10.1.91.233 -u "johnh" -p "plzsubscribe"
+SMB                      10.1.91.233     445    DC01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:DC01) (domain:netexec.lab) (signing:True) (SMBv1:False) (Null Auth:True) (DC:True)
+SMB                      10.1.91.233     445    DC01             [+] netexec.lab\johnh:plzsubscribe 
+
+$ nxc smb 10.1.131.22 -u "johnh" -p "plzsubscribe" --shares
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\johnh:plzsubscribe 
+SMB                      10.1.131.22     445    FS01             [*] Enumerated shares
+SMB                      10.1.131.22     445    FS01             Share           Permissions     Type       Remark
+SMB                      10.1.131.22     445    FS01             -----           -----------     ----       ------
+SMB                      10.1.131.22     445    FS01             ADMIN$                          DISKTREE   Remote Admin
+SMB                      10.1.131.22     445    FS01             C$                              DISKTREE   Default share
+SMB                      10.1.131.22     445    FS01             Everyone        READ            DISKTREE   Everyone can access
+SMB                      10.1.131.22     445    FS01             IPC$            READ            IPC        Remote IPC
+SMB                      10.1.131.22     445    FS01             Secret          READ,WRITE      DISKTREE   This share stores secrets. No peeking
