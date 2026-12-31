@@ -1,0 +1,7 @@
+[-] No platform was selected, choosing Msf::Module::Platform::Windows from the payload
+[-] No arch selected, selecting arch: x64 from the payload
+No encoder specified, outputting raw payload
+Payload size: 460 bytes
+Final size of exe file: 7680 bytes
+Saved as: /tmp/hal-shell.exe
+d5fa3e095eedb94a065c17c95e0cafd597d27a95fc564f11ff8035ff433eca02  /tmp/hal-shell.exe

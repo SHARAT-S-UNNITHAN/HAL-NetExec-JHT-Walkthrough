@@ -1,0 +1,2 @@
+$ nxc smb 10.1.131.22 -u "benjaminm" -p "..." -M impersonate -o TOKEN=7 EXEC="cmd.exe /c del /f C:\Windows\Temp\hal-shell.exe"
+(cleanup rc=0)

@@ -1,0 +1,2 @@
+$ hashcat -m 2100 --potfile-disable --quiet johna-dcc2.hash rockyou-top-1m
+--- done ---

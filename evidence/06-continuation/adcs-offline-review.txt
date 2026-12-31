@@ -1,0 +1,23 @@
+Offline ADCS review from the committed BloodHound ZIP (decoded JSON, no live queries)
+
+Certificate templates: 33
+Enterprise CAs: 1
+CA: NETEXEC-ADCS01-CA@NETEXEC.LAB | dNSHostname: adcs01.netexec.lab | flags: 10
+
+Templates with EnrolleeSuppliesSubject=true:
+- ENROLLMENTAGENTOFFLINE@NETEXEC.LAB | EKU=['1.3.6.1.4.1.311.20.2.1'] | manager_approval=False | enrollmentflag=0 | auth_eku=False | low_priv_enroll=none
+- WEBSERVER@NETEXEC.LAB | EKU=['1.3.6.1.5.5.7.3.1'] | manager_approval=False | enrollmentflag=0 | auth_eku=False | low_priv_enroll=none
+- CA@NETEXEC.LAB | EKU=[] | manager_approval=False | enrollmentflag=0 | auth_eku=False | low_priv_enroll=none
+- SUBCA@NETEXEC.LAB | EKU=[] | manager_approval=False | enrollmentflag=0 | auth_eku=False | low_priv_enroll=none
+- IPSECINTERMEDIATEOFFLINE@NETEXEC.LAB | EKU=['1.3.6.1.5.5.8.2.2'] | manager_approval=False | enrollmentflag=0 | auth_eku=False | low_priv_enroll=none
+- OFFLINEROUTER@NETEXEC.LAB | EKU=['1.3.6.1.5.5.7.3.2'] | manager_approval=False | enrollmentflag=0 | auth_eku=True | low_priv_enroll=none
+- CEPENCRYPTION@NETEXEC.LAB | EKU=['1.3.6.1.4.1.311.20.2.1'] | manager_approval=False | enrollmentflag=0 | auth_eku=False | low_priv_enroll=none
+- EXCHANGEUSER@NETEXEC.LAB | EKU=['1.3.6.1.5.5.7.3.4'] | manager_approval=False | enrollmentflag=1 | auth_eku=False | low_priv_enroll=none
+- EXCHANGEUSERSIGNATURE@NETEXEC.LAB | EKU=['1.3.6.1.5.5.7.3.4'] | manager_approval=False | enrollmentflag=0 | auth_eku=False | low_priv_enroll=none
+- CROSSCA@NETEXEC.LAB | EKU=[] | manager_approval=False | enrollmentflag=8 | auth_eku=False | low_priv_enroll=none
+- CAEXCHANGE@NETEXEC.LAB | EKU=['1.3.6.1.4.1.311.21.5'] | manager_approval=False | enrollmentflag=1 | auth_eku=False | low_priv_enroll=none
+
+No template combines EnrolleeSuppliesSubject=true, a client-auth/authentication EKU, and an Enroll ACE for a low-privileged principal (Authenticated Users, Domain Users, Domain Computers).
+The EnrolleeSuppliesSubject=true templates are enrollable only by Domain Admins / Enterprise Admins (or have non-authentication EKUs), as recorded in the ZIP ACLs.
+
+Conclusion: no ESC path is confirmed from offline ZIP analysis alone. Certipy was not executed live in this run.

