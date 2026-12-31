@@ -6,51 +6,107 @@ Scope: isolated, authorized JHT training lab only
 HOW TO USE THIS KEY
 ===================
 
-- Part 1 contains the seven formal quiz questions.
+- Part 1 contains the 14 exact course quiz questions and accepted answers.
 - Part 2 contains the quick index for all 26 lessons.
 - Part 3 contains the detailed lesson-by-lesson answers with sources and evidence.
 - Lessons 1-5 are orientation and setup. They have no scored answer, but their key facts are listed so the key covers the full course.
 - Lessons 11-12 are tool and network setup. Lesson 12 was deliberately skipped because the lab DNS already worked; the checked result is recorded below.
 - All credentials, hashes, and BloodHound data belong to the disposable JHT lab and must not be reused outside it.
 
-PART 1 - FORMAL QUIZ ANSWERS
-============================
+PART 1 - EXACT COURSE QUIZ ANSWERS (14 QUESTIONS)
+==================================================
 
-1. Which user is Kerberoastable?
-   ANSWER: sqlsvc
-   SOURCE: BloodHound users.json shows SQLSVC@NETEXEC.LAB with SPN MSSQLSvc/fs01.netexec.lab:1433. NetExec Kerberoasting returned one record for sqlsvc and skipped the disabled krbtgt account.
-   EVIDENCE: evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt; evidence/03-kerberoasting-and-mssql/kerberoastable.txt; evidence/02-bloodhound/bloodhound-collection.txt
+These are the 14 free-text quiz questions in the enrolled JHT HAL - NetExec
+course, grouped by lesson. Answers are the accepted course answers. The course
+uses fuzzy matching, so the recorded human submission is listed where it
+differed from the stored answer.
 
-2. What is the cracked plaintext password?
+Lesson 7 - Finding SMB Shares
+-----------------------------
+1. Q: What is the name of the non-default share that you have READ access to as a guest?
+   ANSWER: Everyone
+   SOURCE: Guest SMB share enumeration on FS01 showed Everyone with READ access.
+   EVIDENCE: evidence/01-orientation-and-enumeration/users-policy-shares.txt
+
+2. Q: What is the name of the non-default share that you DO NOT have access to as a guest?
+   ANSWER: Secret
+   SOURCE: Guest SMB share enumeration on FS01 showed Secret with no guest permission.
+   EVIDENCE: evidence/01-orientation-and-enumeration/users-policy-shares.txt
+
+Lesson 8 - Dumping Share Contents
+---------------------------------
+3. Q: What is the absolute path of the directory that share-file metadata gets saved to? Do not include the JSON filename.
+   ANSWER: /tmp/nxc_spider_plus
+   SOURCE: NetExec spider_plus writes metadata under NXC_PATH/nxc_spider_plus, which is /tmp/nxc_spider_plus on Kali. The metadata file is /tmp/nxc_spider_plus/<target-ip>.json.
+   EVIDENCE: evidence/01-orientation-and-enumeration/share-contents.txt; NetExec spider_plus default OUTPUT_FOLDER behavior.
+
+Lesson 9 - Finding Users
+------------------------
+4. Q: What is the username for the user that has a leaked password in the description field? Enter just the username in the first name, last initial format that is used throughout the environment.
+   ANSWER: johnh
+   SOURCE: LDAP user enumeration shows johnh has a password in the description field.
+   EVIDENCE: evidence/01-orientation-and-enumeration/users-policy-shares.txt
+
+5. Q: What is this user's password, as noted in the description field?
+   ANSWER: plzsubscribe
+   SOURCE: johnh description field: plzsubscribe.
+   EVIDENCE: evidence/01-orientation-and-enumeration/users-policy-shares.txt
+
+6. Q: What is the hostname of the machine that returned the list of users?
+   ANSWER: DC01
+   SOURCE: NetExec LDAP --users ran against DC01 10.1.91.233 and returned the domain user list.
+   EVIDENCE: evidence/01-orientation-and-enumeration/hosts-and-shares.txt; evidence/01-orientation-and-enumeration/users-policy-shares.txt
+
+Lesson 14 - Finding Kerberoastable Users
+----------------------------------------
+7. Q: What irregular domain user is found kerberoastable, from Bloodhound's search?
+   ANSWER: sqlsvc@netexec.lab
+   SOURCE: BloodHound users.json shows SQLSVC@NETEXEC.LAB with SPN MSSQLSvc/fs01.netexec.lab:1433. The course answer is case-insensitive; the recorded submission was SQLSVC@NETEXEC.LAB.
+   EVIDENCE: evidence/03-kerberoasting-and-mssql/kerberoastable.txt; evidence/02-bloodhound/bloodhound-collection.txt
+
+Lesson 16 - Cracking the Hash
+-----------------------------
+8. Q: What is the plaintext password cracked by John the Ripper?
    ANSWER: letme1n
-   SOURCE: Hashcat mode 13100 (Kerberos 5 TGS-REP etype 23) against the sqlsvc TGS-REP hash. John with the krb5tgs format and the lab 10k wordlist produces the same plaintext.
+   SOURCE: The sqlsvc TGS-REP hash cracks to letme1n with the lab 10k wordlist (Hashcat mode 13100 and John krb5tgs produce the same plaintext). The course stored answer is letme1n; the recorded submission letmein was accepted by fuzzy matching.
    EVIDENCE: evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt
 
-3. What is the non-default interesting database?
+Lesson 18 - Dumping Data
+------------------------
+9. Q: What is the name of the non-default database that piques our interest?
    ANSWER: users
    SOURCE: Impacket enum_db listed master, tempdb, model, msdb, and users. The application database is users.
    EVIDENCE: evidence/03-kerberoasting-and-mssql/mssql.txt
 
-4. What is the table inside that database?
-   ANSWER: credentials
-   SOURCE: SELECT name FROM sys.tables in the users database returned credentials.
-   EVIDENCE: evidence/03-kerberoasting-and-mssql/mssql.txt
+10. Q: What is the name of the single table inside of this database?
+    ANSWER: credentials
+    SOURCE: SELECT name FROM sys.tables in the users database returned credentials.
+    EVIDENCE: evidence/03-kerberoasting-and-mssql/mssql.txt
 
-5. What is the newly compromised user?
-   ANSWER: benjaminm
-   SOURCE: SELECT * FROM credentials returned the row benjaminm / w5gzI6&xx%aBqZC^GZ.
-   EVIDENCE: evidence/03-kerberoasting-and-mssql/mssql.txt
+11. Q: What is the username of the newly discovered account?
+    ANSWER: benjaminm
+    SOURCE: SELECT * FROM credentials returned the row benjaminm / w5gzI6&xx%aBqZC^GZ.
+    EVIDENCE: evidence/03-kerberoasting-and-mssql/mssql.txt
 
-6. What domain group does the newly compromised user belong to?
-   ANSWER: FSAdmins
-   SOURCE: LDAP memberOf for benjaminm returned CN=FSAdmins,CN=Users,DC=netexec,DC=lab. BloodHound groups.json confirms BENJAMINM@NETEXEC.LAB is in FSADMINS@NETEXEC.LAB.
-   EVIDENCE: evidence/04-fs01/ldap-memberships.txt; evidence/02-bloodhound/bloodhound-collection.txt
+12. Q: What is the password of the newly discovered account?
+    ANSWER: w5gzI6&xx%aBqZC^GZ
+    SOURCE: Same credentials table row as question 11.
+    EVIDENCE: evidence/03-kerberoasting-and-mssql/mssql.txt
 
-7. What is the username of the logged in user from the domain controller?
-   ANSWER: johna
-   SOURCE: Live nxc smb 10.1.131.22 --loggedon-users returned NETEXEC\johna with logon_server: DC01. Live --qwinsta returned RDP-Tcp#0, NETEXEC\johna, session ID 2, IPv4 10.1.91.233, state Active. The impersonate module listed High-integrity primary token ID 7 for NETEXEC/johna, and -o TOKEN=7 EXEC=whoami returned netexec\johna. Corroborated by FS01 LSA cached DCC2 for johna, LDAP and BloodHound Domain Admins membership, and the SMB description "John Admin".
-   EVIDENCE: evidence/05-impersonation/live-johna-logon.txt; evidence/06-continuation/impersonate-whoami.txt; evidence/05-impersonation/lsa-dpapi.txt; evidence/04-fs01/ldap-memberships.txt
-   NOTE: An earlier capture, taken before the RDP session appeared, showed only NETEXEC\FS01$ and is retained at evidence/05-impersonation/loggedon-and-qwinsta.txt. The johna DCC2 hash did not crack in the 10k, 200k, or 1M wordlist tests; no plaintext johna password was recovered or needed.
+Lesson 19 - Revisiting Bloodhound
+---------------------------------
+13. Q: What's the name of the domain group that this newly compromised domain user is a part of? Remember this for later!
+    ANSWER: FSAdmins
+    SOURCE: LDAP memberOf for benjaminm returned CN=FSAdmins,CN=Users,DC=netexec,DC=lab. BloodHound groups.json confirms BENJAMINM@NETEXEC.LAB is in FSADMINS@NETEXEC.LAB.
+    EVIDENCE: evidence/04-fs01/ldap-memberships.txt; evidence/02-bloodhound/bloodhound-collection.txt
+
+Lesson 21 - Impersonating an Admin
+----------------------------------
+14. Q: What is the username of the logged in user from the domain controller?
+    ANSWER: johna
+    SOURCE: Live nxc smb 10.1.131.22 --loggedon-users returned NETEXEC\johna with logon_server DC01. Live --qwinsta returned RDP-Tcp#0, NETEXEC\johna, session ID 2, IPv4 10.1.91.233, Active. The impersonate module listed High-integrity primary token ID 7 for NETEXEC/johna, and -o TOKEN=7 EXEC=whoami returned netexec\johna. Corroborated by FS01 LSA cached DCC2 for johna, LDAP and BloodHound Domain Admins membership, and the SMB description "John Admin".
+    EVIDENCE: evidence/05-impersonation/live-johna-logon.txt; evidence/06-continuation/impersonate-whoami.txt; evidence/05-impersonation/lsa-dpapi.txt; evidence/04-fs01/ldap-memberships.txt
+    NOTE: An earlier capture, taken before the RDP session appeared, showed only NETEXEC\FS01$ and is retained at evidence/05-impersonation/loggedon-and-qwinsta.txt. The johna DCC2 hash did not crack in the 10k, 200k, or 1M wordlist tests; no plaintext johna password was recovered or needed.
 
 PART 2 - QUICK INDEX FOR ALL 26 LESSONS
 =======================================

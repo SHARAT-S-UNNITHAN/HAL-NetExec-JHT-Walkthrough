@@ -27,7 +27,30 @@
 
 ## Complete Answer Key
 
-The full lesson-by-lesson key with sources and evidence paths is in [`answers.txt`](answers.txt). Quick reference for every lesson:
+The full lesson-by-lesson key with sources and evidence paths is in [`answers.txt`](answers.txt).
+
+### Course Quiz Answers (14 Exact Questions)
+
+These are all 14 free-text quiz questions in the JHT HAL - NetExec course, with the accepted answers. The course uses fuzzy matching; where the recorded submission differed, it is noted below.
+
+| Lesson | Exact course question | Accepted answer | Evidence |
+|---:|---|---|---|
+| 7 | What is the name of the non-default share that you have READ access to as a guest? | `Everyone` | `evidence/01-orientation-and-enumeration/users-policy-shares.txt` |
+| 7 | What is the name of the non-default share that you DO NOT have access to as a guest? | `Secret` | `evidence/01-orientation-and-enumeration/users-policy-shares.txt` |
+| 8 | What is the absolute path of the directory that share-file metadata gets saved to? Do not include the JSON filename. | `/tmp/nxc_spider_plus` | `evidence/01-orientation-and-enumeration/share-contents.txt` |
+| 9 | What is the username for the user that has a leaked password in the description field? Enter just the username in the first name, last initial format that is used throughout the environment. | `johnh` | `evidence/01-orientation-and-enumeration/users-policy-shares.txt` |
+| 9 | What is this user's password, as noted in the description field? | `plzsubscribe` | `evidence/01-orientation-and-enumeration/users-policy-shares.txt` |
+| 9 | What is the hostname of the machine that returned the list of users? | `DC01` | `evidence/01-orientation-and-enumeration/hosts-and-shares.txt` |
+| 14 | What irregular domain user is found kerberoastable, from Bloodhound's search? | `sqlsvc@netexec.lab` (case-insensitive; submitted `SQLSVC@NETEXEC.LAB`) | `evidence/03-kerberoasting-and-mssql/kerberoastable.txt` |
+| 16 | What is the plaintext password cracked by John the Ripper? | `letme1n` (course stored answer; submitted `letmein` accepted by fuzzy matching) | `evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt` |
+| 18 | What is the name of the non-default database that piques our interest? | `users` | `evidence/03-kerberoasting-and-mssql/mssql.txt` |
+| 18 | What is the name of the single table inside of this database? | `credentials` | `evidence/03-kerberoasting-and-mssql/mssql.txt` |
+| 18 | What is the username of the newly discovered account? | `benjaminm` | `evidence/03-kerberoasting-and-mssql/mssql.txt` |
+| 18 | What is the password of the newly discovered account? | `w5gzI6&xx%aBqZC^GZ` | `evidence/03-kerberoasting-and-mssql/mssql.txt` |
+| 19 | What's the name of the domain group that this newly compromised domain user is a part of? Remember this for later! | `FSAdmins` | `evidence/04-fs01/ldap-memberships.txt` |
+| 21 | What is the username of the logged in user from the domain controller? | `johna` | `evidence/05-impersonation/live-johna-logon.txt` |
+
+### Lesson-by-Lesson Quick Reference
 
 | Lesson | Topic | Answer / result | Evidence |
 |---:|---|---|---|
