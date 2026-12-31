@@ -17,7 +17,7 @@
 **Dates:** 2026-12-30 (lessons 1–20 + first LSA capture) · 2026-12-31 (live lessons 21–26)  
 **Author:** [Sharat S Unnithan](https://github.com/SHARAT-S-UNNITHAN)
 
-[📖 Full Walkthrough](WALKTHROUGH.md) · [🚀 Live Continuation Log](CONTINUATION.md) · [🧭 Reproduction Guide](Guide.md) · [✅ Answers](answers.txt) · [📄 Plain-text Walkthrough](HAL-NetExec_Walkthrough.txt) · [🗂 Evidence](evidence/)
+[Full Walkthrough](WALKTHROUGH.md) · [Live Continuation Log](CONTINUATION.md) · [Reproduction Guide](Guide.md) · [Complete Answer Key](answers.txt) · [Plain-text Walkthrough](HAL-NetExec_Walkthrough.txt) · [Evidence](evidence/)
 
 </div>
 
@@ -25,17 +25,38 @@
 
 > **Lab-only data:** every account, password, hash, and BloodHound export in this repository belongs to an isolated, authorized JHT training lab. Do not reuse them anywhere else.
 
-## Answers at a Glance
+## Complete Answer Key
 
-| Lesson | Question | Answer | Source |
+The full lesson-by-lesson key with sources and evidence paths is in [`answers.txt`](answers.txt). Quick reference for every lesson:
+
+| Lesson | Topic | Answer / result | Evidence |
 |---:|---|---|---|
-| 14 | Which user is Kerberoastable? | `sqlsvc` | BloodHound ZIP: `MSSQLSvc/fs01.netexec.lab:1433` |
-| 16 | Cracked plaintext password? | `letme1n` | Hashcat mode 13100 |
-| 18 | Non-default interesting database? | `users` | `enum_db` in `impacket-mssqlclient` |
-| 18 | Table inside that database? | `credentials` | `SELECT name FROM sys.tables` |
-| 18 | Newly compromised user? | `benjaminm` | Row in `users.dbo.credentials` |
-| 19 | Domain group of the new user? | `FSAdmins` | LDAP `memberOf` and BloodHound `groups.json` |
-| 21 | Username logged in from the domain controller? | `johna` | Live `--loggedon-users`: `NETEXEC\johna  logon_server: DC01`; live `--qwinsta`: RDP from `10.1.91.233`; High-integrity token ID 7; `whoami` as impersonated user = `netexec\johna` |
+| 1 | Introduction | Orientation only; no scored answer | `WALKTHROUGH.md` |
+| 2 | JHT Support | Orientation only; no lab action or scored answer | `WALKTHROUGH.md` |
+| 3 | NetExec Overview | Tool background only; no scored answer | `WALKTHROUGH.md` |
+| 4 | Lab Virtual Machines | Kali `10.200.154.2`; DC01 `10.1.91.233`; FS01 `10.1.131.22`; SQL01 `10.1.175.26`; domain `netexec.lab` | `evidence/01-orientation-and-enumeration/hosts-and-shares.txt` |
+| 5 | VM Control Panel | Start, stop, and reset disposable lab VMs; no scored answer | `WALKTHROUGH.md` |
+| 6 | Enumerating Hosts | DC01 `10.1.91.233` (DC, signing True, SMBv1 False); FS01 `10.1.131.22` (signing False, SMBv1 False); SQL01 `10.1.175.26` (Server 2016, signing False, SMBv1 True) | `evidence/01-orientation-and-enumeration/hosts-and-shares.txt` |
+| 7 | Finding SMB Shares | Null share enum denied `STATUS_ACCESS_DENIED`; FS01 shares `ADMIN$`, `C$`, `Everyone` READ, `IPC$` READ, `Secret` READ,WRITE | `evidence/01-orientation-and-enumeration/hosts-and-shares.txt`, `users-policy-shares.txt` |
+| 8 | Dumping Share Contents | `Everyone` empty; `Secret` has `note.txt` (39 bytes): `Remember to unmount the secret share!` | `evidence/01-orientation-and-enumeration/share-contents.txt`, `secret-note.txt` |
+| 9 | Finding Users | 26 users; `johnh` description leaks `plzsubscribe`; `johna` description `John Admin`; no minimum length, complexity, or lockout threshold | `evidence/01-orientation-and-enumeration/users-policy-shares.txt` |
+| 10 | Validating Credentials | `johnh:plzsubscribe` valid on DC01; no `Pwn3d!` | `evidence/01-orientation-and-enumeration/users-policy-shares.txt` |
+| 11 | Starting BloodHound | BloodHound CE at `http://localhost:8080`; login `bloodhound-admin` / `bloodhound-password`; no data before import | `WALKTHROUGH.md` |
+| 12 | Setting up DNS | Skipped; DNS already worked; only DC01 has TCP 53 open; collection used `--dns-server 10.1.91.233` | `evidence/02-bloodhound/bloodhound-collection.txt` |
+| 13 | BloodHound Loot via NetExec | Collection completed; 33 certificate templates and 1 Enterprise CA | `evidence/02-bloodhound/bloodhound-collection.txt`, `evidence/06-continuation/adcs-offline-review.txt` |
+| 14 | Finding Kerberoastable Users | `sqlsvc` with SPN `MSSQLSvc/fs01.netexec.lab:1433`; `krbtgt` disabled and skipped | `evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt` |
+| 15 | Kerberoasting with NetExec | RC4 TGS-REP hash for `sqlsvc`; one record returned | `evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt` |
+| 16 | Cracking the Hash | `letme1n` (`sqlsvc:letme1n`) via Hashcat mode 13100 | `evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt` |
+| 17 | Accessing the Database | SQL01 `10.1.175.26:1433`; SQL Server 2022 RTM `16.0.1000`; `sqlsvc:letme1n` valid | `evidence/03-kerberoasting-and-mssql/mssql.txt` |
+| 18 | Dumping Data | Database `users`; table `credentials`; row `benjaminm` / `w5gzI6&xx%aBqZC^GZ` | `evidence/03-kerberoasting-and-mssql/mssql.txt` |
+| 19 | Revisiting BloodHound | `benjaminm` in `FSAdmins`; `johna` and `Administrator` in `Domain Admins` | `evidence/04-fs01/ldap-memberships.txt` |
+| 20 | Owning FS01 | `benjaminm` local admin on FS01 (`Pwn3d!`); local Administrators: `Administrator`, `NETEXEC\Domain Admins`, `NETEXEC\FSAdmins`; 4 SAM hashes dumped | `evidence/04-fs01/fs01-foothold.txt` |
+| 21 | Impersonating an Admin | `johna`; RDP from `10.1.91.233`; session ID 2; High-integrity token ID 7; impersonated `whoami` = `netexec\johna` | `evidence/05-impersonation/live-johna-logon.txt`, `evidence/06-continuation/impersonate-whoami.txt` |
+| 22 | Reverse Shell Payload Setup | `windows/x64/shell_reverse_tcp`, LHOST `10.200.154.2`, LPORT `4444`; `/tmp/hal-shell.exe`, 7,680 bytes, SHA-256 `d5fa3e095eedb94a065c17c95e0cafd597d27a95fc564f11ff8035ff433eca02` | `evidence/06-continuation/payload-generation.txt` |
+| 23 | Metasploit Listener Setup | `exploit/multi/handler` with same payload, LHOST, and LPORT; `ExitOnSession false` | `evidence/06-continuation/handler.rc`, `metasploit-callback.txt` |
+| 24 | Hosting Our Payload | HTTP server on port `8080`; FS01 downloaded to `C:\Windows\Temp\hal-shell.exe`; triggered via `-M impersonate -o 'TOKEN=7'` | `evidence/06-continuation/http-server.log`, `trigger-callback.txt` |
+| 25 | Getting our Callback | Session 1, `shell x64/windows`, from `10.1.131.22:50012`; Windows `10.0.17763.5458`; `whoami` = `netexec\johna`; `hostname` = `fs01`; `NETEXEC\Domain Admins`, `BUILTIN\Administrators`; High integrity | `evidence/06-continuation/metasploit-callback.txt` |
+| 26 | You win! | Objective complete; no separate flag captured beyond callback and system proof | `evidence/06-continuation/metasploit-callback.txt` |
 
 ## Lesson Status
 

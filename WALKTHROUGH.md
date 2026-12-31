@@ -88,6 +88,39 @@ flowchart LR
 | 25 | Getting our Callback | Complete | Shell session 1 opened from `10.1.131.22`; `whoami` = `netexec\johna`, `hostname` = `fs01` |
 | 26 | You win! | Complete | `NETEXEC\Domain Admins` + `BUILTIN\Administrators`, High integrity on FS01 |
 
+## Complete Answer Key
+
+The full lesson-by-lesson answer key with detailed sources is in [`answers.txt`](answers.txt). Every lesson is listed here so the walkthrough is self-contained.
+
+| Lesson | Answer / result | Evidence |
+|---:|---|---|
+| 1 | Introduction — orientation only; no scored answer | This walkthrough |
+| 2 | JHT Support — orientation only; no lab action or scored answer | This walkthrough |
+| 3 | NetExec Overview — tool background only; no scored answer | This walkthrough |
+| 4 | Kali `10.200.154.2`; DC01 `10.1.91.233`; FS01 `10.1.131.22`; SQL01 `10.1.175.26`; domain `netexec.lab`; no scored answer | [`hosts-and-shares.txt`](evidence/01-orientation-and-enumeration/hosts-and-shares.txt) |
+| 5 | VM Control Panel — start, stop, and reset disposable lab VMs; no scored answer | This walkthrough |
+| 6 | DC01 `10.1.91.233` (DC, signing True, SMBv1 False); FS01 `10.1.131.22` (signing False, SMBv1 False); SQL01 `10.1.175.26` (Windows Server 2016, signing False, SMBv1 True) | [`hosts-and-shares.txt`](evidence/01-orientation-and-enumeration/hosts-and-shares.txt) |
+| 7 | Null share enumeration denied `STATUS_ACCESS_DENIED`; FS01 shares `ADMIN$`, `C$`, `Everyone` READ, `IPC$` READ, `Secret` READ,WRITE | [`hosts-and-shares.txt`](evidence/01-orientation-and-enumeration/hosts-and-shares.txt), [`users-policy-shares.txt`](evidence/01-orientation-and-enumeration/users-policy-shares.txt) |
+| 8 | `Everyone` empty; `Secret` contains `note.txt` (39 bytes): `Remember to unmount the secret share!` | [`share-contents.txt`](evidence/01-orientation-and-enumeration/share-contents.txt), [`secret-note.txt`](evidence/01-orientation-and-enumeration/secret-note.txt) |
+| 9 | 26 users; `johnh` description leaks `plzsubscribe`; `johna` description is `John Admin`; no minimum length, complexity, or lockout threshold | [`users-policy-shares.txt`](evidence/01-orientation-and-enumeration/users-policy-shares.txt) |
+| 10 | `johnh:plzsubscribe` valid on DC01; no `Pwn3d!`, so not local admin | [`users-policy-shares.txt`](evidence/01-orientation-and-enumeration/users-policy-shares.txt) |
+| 11 | BloodHound CE at `http://localhost:8080`; login `bloodhound-admin` / `bloodhound-password`; no data before import | This walkthrough |
+| 12 | DNS setup skipped; DNS already worked; only DC01 has TCP 53 open; collection used `--dns-server 10.1.91.233` | [`bloodhound-collection.txt`](evidence/02-bloodhound/bloodhound-collection.txt) |
+| 13 | BloodHound collection completed; 33 certificate templates and 1 Enterprise CA | [`bloodhound-collection.txt`](evidence/02-bloodhound/bloodhound-collection.txt), [`adcs-offline-review.txt`](evidence/06-continuation/adcs-offline-review.txt) |
+| 14 | Kerberoastable user `sqlsvc`; SPN `MSSQLSvc/fs01.netexec.lab:1433`; `krbtgt` is disabled and skipped | [`kerberoast-and-crack.txt`](evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt) |
+| 15 | NetExec returned one RC4 TGS-REP hash for `sqlsvc` (Hashcat mode 13100 format) | [`kerberoast-and-crack.txt`](evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt), [`kerberoastable.txt`](evidence/03-kerberoasting-and-mssql/kerberoastable.txt) |
+| 16 | Cracked plaintext password `letme1n`, giving `sqlsvc:letme1n` | [`kerberoast-and-crack.txt`](evidence/03-kerberoasting-and-mssql/kerberoast-and-crack.txt) |
+| 17 | SQL01 at `10.1.175.26:1433`; SQL Server 2022 RTM `16.0.1000`; `sqlsvc:letme1n` valid; FS01 is not the MSSQL endpoint | [`mssql.txt`](evidence/03-kerberoasting-and-mssql/mssql.txt) |
+| 18 | Non-default database `users`; table `credentials`; row `benjaminm` / `w5gzI6&xx%aBqZC^GZ` | [`mssql.txt`](evidence/03-kerberoasting-and-mssql/mssql.txt) |
+| 19 | `benjaminm` belongs to `FSAdmins`; `johna` and `Administrator` belong to `Domain Admins` | [`ldap-memberships.txt`](evidence/04-fs01/ldap-memberships.txt) |
+| 20 | `benjaminm` is local admin on FS01 (`Pwn3d!`); local Administrators: `Administrator`, `NETEXEC\Domain Admins`, `NETEXEC\FSAdmins`; 4 SAM hashes dumped | [`fs01-foothold.txt`](evidence/04-fs01/fs01-foothold.txt) |
+| 21 | Username `johna`; logged on from DC01 `10.1.91.233`; RDP session ID 2; High-integrity token ID 7; impersonated `whoami` = `netexec\johna` | [`live-johna-logon.txt`](evidence/05-impersonation/live-johna-logon.txt), [`impersonate-whoami.txt`](evidence/06-continuation/impersonate-whoami.txt) |
+| 22 | `windows/x64/shell_reverse_tcp`, LHOST `10.200.154.2`, LPORT `4444`; `/tmp/hal-shell.exe`, 7,680 bytes, SHA-256 `d5fa3e095eedb94a065c17c95e0cafd597d27a95fc564f11ff8035ff433eca02` | [`payload-generation.txt`](evidence/06-continuation/payload-generation.txt) |
+| 23 | `exploit/multi/handler` with the same payload, LHOST, and LPORT; `ExitOnSession false` | [`handler.rc`](evidence/06-continuation/handler.rc), [`metasploit-callback.txt`](evidence/06-continuation/metasploit-callback.txt) |
+| 24 | HTTP server on port `8080`; FS01 downloaded to `C:\Windows\Temp\hal-shell.exe`; triggered via `-M impersonate -o 'TOKEN=7'` | [`http-server.log`](evidence/06-continuation/http-server.log), [`trigger-callback.txt`](evidence/06-continuation/trigger-callback.txt) |
+| 25 | Session 1, `shell x64/windows`, from `10.1.131.22:50012`; Windows `10.0.17763.5458`; `whoami` = `netexec\johna`; `hostname` = `fs01`; `NETEXEC\Domain Admins`, `BUILTIN\Administrators`; High integrity | [`metasploit-callback.txt`](evidence/06-continuation/metasploit-callback.txt) |
+| 26 | Objective complete; no separate flag was captured beyond the callback and system proof | [`metasploit-callback.txt`](evidence/06-continuation/metasploit-callback.txt) |
+
 ---
 
 ## Lesson 1–5 — Introduction, support, overview, VMs, and VM control

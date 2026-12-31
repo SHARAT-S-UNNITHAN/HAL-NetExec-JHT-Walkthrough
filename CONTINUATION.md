@@ -4,7 +4,7 @@
 **Date of live continuation:** 2026-12-31  
 **Attacker:** Kali VPN `10.200.154.2`  
 **Target:** FS01 `10.1.131.22`  
-**Result:** ✅ **26/26 lessons complete** — impersonated `NETEXEC\johna` and received a Metasploit callback as a Domain Admin on FS01.
+**Result:** **26/26 lessons complete** — impersonated `NETEXEC\johna` and received a Metasploit callback as a Domain Admin on FS01.
 
 > All data is from the isolated, authorized JHT training lab. The payload `evidence/06-continuation/hal-shell.exe` is lab-only and points to `10.200.154.2:4444`; do not run it outside the lab.
 
